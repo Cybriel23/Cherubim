@@ -12,5 +12,7 @@ Roles & Scripture
 
 • Throne-bearers: In Ezekiel's visions, cherubim are linked to God's mobile throne-chariot; poetic passages also depict God riding a cherub.
 
+
+
 <img width="800" height="1000" alt="image" src="https://github.com/user-attachments/assets/778e70fe-8010-436d-9588-1de7cd578852" />
 
