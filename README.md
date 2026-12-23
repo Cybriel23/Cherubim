@@ -1,6 +1,7 @@
 # Cherubim
-Curated list of source IPs confirmed as linked to AOFs (Active Offensive Frameworks).
-All IPs in the list where actively used in the last 7 days and curated (deduplication & validated).
+Curated lists of source IPs confirmed as linked to AOFs (Active Offensive Frameworks).
+All IPs in the lists where actively used in the last 7 days and curated (deduplication & validated).
+Split into a list with IPv4 addresses and another one with IPv6 addresses, to facilitate ingestion by network security devices.
 
 Cherubim (singular: cherub) are supernatural beings in the Abrahamic traditions who typically act as guardians of sacred boundaries and bearers or attendants of God's throne.
 
