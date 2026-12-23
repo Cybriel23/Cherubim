@@ -1,2 +1,9 @@
 # Cherubim
 Curated list of source IPs confirmed as linked to AOFs (Active Offensive Frameworks).
+
+Cherubim (singular: cherub) are supernatural beings in the Abrahamic traditions who typically act as guardians of sacred boundaries and bearers or attendants of God's throne.
+
+Roles & Scripture
+• Gatekeepers of Eden: In Genesis 3:24, cherubim (with a flaming sword) guard the way to the tree of life east of Eden.
+• Temple & Ark imagery: Two golden cherubim sit on the mercy seat of the Ark of the Covenant, and cherubim appear woven into tabernacle curtains or carved as giant olivewood figures in Solomon's Temple.
+• Throne-bearers: In Ezekiel's visions, cherubim are linked to God's mobile throne-chariot; poetic passages also depict God riding a cherub.
