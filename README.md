@@ -1,5 +1,5 @@
 # Cherubim
-Curated cyber threat intelligence linked to AOFs (Active Offensive Frameworks).
+Curated Cyber Threat Intelligence linked to AOFs (Active Offensive Frameworks).
 
 AOFs in scope:
 - ARTEX
