@@ -1,0 +1,1 @@
+Daily pull of the IPs from offensive.agency that were observed as active in the last 7 days and curated as 'confirmed'.
