@@ -1,7 +1,7 @@
 # Cherubim
 Curated Cyber Threat Intelligence linked to AOFs (Active Offensive Frameworks).
 
-AOFs in scope:
+#AOFs in scope
 - ARTEX
 - CyberStrikeAI
 - HexStrike AI
@@ -52,12 +52,13 @@ AOFs in scope:
 - VulnHunter
 - VulnHunter
 
-Sources:
+#Sources:
 - https://cytell.io
 - https://offensive.agency
 - https://huggingface.co/DailyDarkWeb/agentic-defense-pack
 
 
+#Etymology
 Cherubim (singular: cherub) are supernatural beings in the Abrahamic traditions who typically act as guardians of sacred boundaries and bearers or attendants of God's throne.
 
 Roles & Scripture
