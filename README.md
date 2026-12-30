@@ -2,55 +2,56 @@
 Curated cyber threat intelligence linked to AOFs (Active Offensive Frameworks).
 
 AOFs in scope:
-ARTEX
-CyberStrikeAI
-HexStrike AI
-Viper
-Hermes Agent
-PentAGI
-AutoCVE
-RedAmon
-Cairn
-DeepAudit
-VulnClaw
-CyberStrike
-StrikeAgent AtkBrain-Flash
-Strix
-Xalgorix
-Decepticon
-Muteki
-ARTEX-CC
-NeuroSploit
-AIDA
-Z3r0
-OpenHack
-T3MP3ST
-Vulnerator AI
-BugTraceAI
-Pentest-Swarm-AI
-REDCELL
-Chufeng Agent Core
-open-kritt
-WormXGPT
-LuaN1aoAgent
-AIRecon
-AiScan-N
-NyxStrike
-sapper-v2
-AgenticPentest
-Heimdall
-Bug Bounty Platform
-Anonymous V2
-Jiutouniao
-Ocellus
-PentestCode
-RAPTOR
-0security
-RedAI
-Flounder
-Plumb
-VulnHunter
-VulnHunter
+- ARTEX
+- CyberStrikeAI
+- HexStrike AI
+- Viper
+- Hermes Agent
+- PentAGI
+- AutoCVE
+- RedAmon
+- Cairn
+- DeepAudit
+- VulnClaw
+- CyberStrike
+- StrikeAgent AtkBrain-Flash
+- Strix
+- Xalgorix
+- Decepticon
+- Muteki
+- ARTEX-CC
+- NeuroSploit
+- AIDA
+- Z3r0
+- OpenHack
+- T3MP3ST
+- Vulnerator AI
+- BugTraceAI
+- Pentest-Swarm-AI
+- REDCELL
+- Chufeng Agent Core
+- open-kritt
+- WormXGPT
+- LuaN1aoAgent
+- AIRecon
+- AiScan-N
+- NyxStrike
+- sapper-v2
+- AgenticPentest
+- Heimdall
+- Bug Bounty Platform
+- Anonymous V2
+- Jiutouniao
+- Ocellus
+- PentestCode
+- RAPTOR
+- 0security
+- RedAI
+- Flounder
+- Plumb
+- VulnHunter
+- VulnHunter
+
 
 Cherubim (singular: cherub) are supernatural beings in the Abrahamic traditions who typically act as guardians of sacred boundaries and bearers or attendants of God's throne.
 
