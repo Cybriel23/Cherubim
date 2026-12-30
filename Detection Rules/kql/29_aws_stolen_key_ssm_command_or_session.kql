@@ -1,0 +1,7 @@
+// SSM command or session started by an IAM user key or role session
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// SSM command or session started by an IAM user key or role session. Staff sign-ins through IAM Identity Center (AssumedRole with an SSO issuer) and AWS service callers are not matched.
+AWSCloudTrail
+| where TimeGenerated > ago(1d)
+| where (((eventSource =~ "ssm.amazonaws.com") and (eventName in~ ("SendCommand", "StartSession")) and (userIdentity.type in~ ("IAMUser", "AssumedRole"))) and not (((userIdentity.arn contains "AWSReservedSSO_"))))
+| order by TimeGenerated desc

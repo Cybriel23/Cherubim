@@ -1,0 +1,4 @@
+# Virtual machine run command issued by an application identity
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# Virtual machine run command issued by an application identity.
+index=azure sourcetype=azure:activity ((identity.claim.idtyp="app") AND (operationName="*Microsoft.Compute/virtualMachines/runCommand/action*")) `ddw_agentic_tuning`

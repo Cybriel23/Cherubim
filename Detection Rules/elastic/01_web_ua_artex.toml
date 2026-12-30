@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Web request whose User-Agent contains a name used by the ARTEX AI agent attack framework. Tune for legitimate tools that share the name."
+name = "ARTEX framework marker in HTTP User-Agent"
+risk_score = 47
+rule_id = "6d6fe8f3-ef9c-5447-b0c8-7728691899fa"
+severity = "medium"
+type = "query"
+language = "lucene"
+index = ["logs-nginx.access-*, logs-apache.access-*, logs-iis.access-*"]
+query = """
+((user_agent.original:*artex* OR user_agent.original:*artex-agent* OR user_agent.original:*artex/*))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.reconnaissance", "attack.t1595"]
+license = "MIT"

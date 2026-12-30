@@ -1,0 +1,24 @@
+title: Storage account keys or SAS listed by an application identity
+id: 27455c46-fac7-5aec-8744-7044056f9b1c
+status: experimental
+description: Storage account keys or SAS listed by an application identity.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.credential_access
+- attack.t1552
+logsource:
+  product: azure
+detection:
+  selection:
+    identity.claim.idtyp: app
+    operationName|contains:
+    - Microsoft.Storage/storageAccounts/listKeys/action
+    - Microsoft.Storage/storageAccounts/ListAccountSas/action
+    - Microsoft.Storage/storageAccounts/ListServiceSas/action
+  condition: selection
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

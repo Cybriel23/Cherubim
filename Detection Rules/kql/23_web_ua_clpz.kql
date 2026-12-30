@@ -1,0 +1,7 @@
+// CLPZ framework marker in HTTP User-Agent
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// Web request whose User-Agent contains a name used by the CLPZ AI agent attack framework. Tune for legitimate tools that share the name.
+union isfuzzy=true W3CIISLog, CommonSecurityLog, AzureDiagnostics
+| where TimeGenerated > ago(1d)
+| where ((UserAgent contains "clpz"))
+| order by TimeGenerated desc

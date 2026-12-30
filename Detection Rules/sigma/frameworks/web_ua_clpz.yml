@@ -1,0 +1,22 @@
+title: CLPZ framework marker in HTTP User-Agent
+id: 4e54ca91-95fd-5c56-95de-1f421209bf5c
+status: experimental
+description: Web request whose User-Agent contains a name used by the CLPZ AI agent attack framework. Tune for legitimate tools that share the
+  name.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.reconnaissance
+- attack.t1595
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains:
+    - clpz
+  condition: selection
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: medium

@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Web request whose User-Agent contains a name used by the Cairn AI agent attack framework. Tune for legitimate tools that share the name."
+name = "Cairn framework marker in HTTP User-Agent"
+risk_score = 47
+rule_id = "621119d7-9ad8-585c-8be7-949d00428775"
+severity = "medium"
+type = "query"
+language = "lucene"
+index = ["logs-nginx.access-*, logs-apache.access-*, logs-iis.access-*"]
+query = """
+((user_agent.original:*cairn* OR user_agent.original:*cairn-agent*))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.reconnaissance", "attack.t1595"]
+license = "MIT"

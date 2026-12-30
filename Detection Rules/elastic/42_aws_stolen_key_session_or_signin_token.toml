@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Federation or session token minted from a long-term key. Staff sign-ins through IAM Identity Center (AssumedRole with an SSO issuer) and AWS service callers are not matched."
+name = "Federation or session token minted from a long-term key"
+risk_score = 47
+rule_id = "97c314ca-8aa2-5686-8223-d6b0123fcea1"
+severity = "medium"
+type = "query"
+language = "lucene"
+index = ["logs-aws.cloudtrail-*"]
+query = """
+(((aws.cloudtrail.event_source:"sts.amazonaws.com") AND (event.action:"GetFederationToken" OR event.action:"GetSessionToken") AND (aws.cloudtrail.user_identity.type:"IAMUser")) AND NOT (((aws.cloudtrail.user_identity.arn:*AWSReservedSSO_*))))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.defense_evasion", "attack.t1550"]
+license = "MIT"

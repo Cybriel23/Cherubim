@@ -1,0 +1,4 @@
+# Cloud metadata or loopback address in request parameters
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# Cloud metadata or loopback address in request parameters in web server access logs.
+index=web sourcetype=*access* ((uri="*169.254.169.254*" OR uri="*metadata.google.internal*" OR uri="*127.0.0.1*" OR uri="*localhost*" OR uri="*0.0.0.0*" OR uri="*[::1]*" OR uri="*0177.0.0.1*" OR uri="*2130706433*")) `ddw_agentic_tuning`

@@ -1,0 +1,22 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Correlation: one client address sends 20 or more requests carrying an AI agent framework marker within 5 minutes."
+name = "Burst of AI agent framework requests from one source"
+risk_score = 73
+rule_id = "41fce852-91ab-544f-9cab-71bd533cabf1"
+severity = "high"
+type = "esql"
+language = "esql"
+index = ["logs-nginx.access-*, logs-apache.access-*, logs-iis.access-*"]
+query = """
+FROM logs-nginx.access-*, logs-apache.access-*, logs-iis.access-*
+| WHERE (((user_agent.original LIKE "*artex*" OR user_agent.original LIKE "*artex-agent*" OR user_agent.original LIKE "*artex/*")) or ((user_agent.original LIKE "*cairn*" OR user_agent.original LIKE "*cairn-agent*")) or ((user_agent.original LIKE "*pentagi*")) or ((user_agent.original LIKE "*hexstrike*" OR user_agent.original LIKE "*hexstrike-ai*")) or ((user_agent.original LIKE "*cyberstrikeai*" OR user_agent.original LIKE "*cyberstrike-ai*")) or ((user_agent.original LIKE "*strix-agent*" OR user_agent.original LIKE "*usestrix*")) or ((user_agent.original LIKE "*hermes-agent*" OR user_agent.original LIKE "*hermesagent*")) or ((user_agent.original LIKE "*agent-zero*" OR user_agent.original LIKE "*agentzero*" OR user_agent.original LIKE "*agent_zero*")) or ((user_agent.original LIKE "*redamon*")) or ((user_agent.original LIKE "*xalgorix*")) or ((user_agent.original LIKE "*pentest-swarm*" OR user_agent.original LIKE "*pentestswarm*" OR user_agent.original LIKE "*pentest_swarm*")) or ((user_agent.original LIKE "*clpz*")))
+| STATS event_count = COUNT(*) BY source.ip, bucket = BUCKET(@timestamp, 5m)
+| WHERE event_count >= 20
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.reconnaissance", "attack.t1595"]
+license = "MIT"

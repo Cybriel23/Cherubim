@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Web request whose User-Agent contains a name used by the Agent Zero AI agent attack framework. Tune for legitimate tools that share the name."
+name = "Agent Zero framework marker in HTTP User-Agent"
+risk_score = 47
+rule_id = "e02242c8-cbbc-5f05-a850-22eeca5180b9"
+severity = "medium"
+type = "query"
+language = "lucene"
+index = ["logs-nginx.access-*, logs-apache.access-*, logs-iis.access-*"]
+query = """
+((user_agent.original:*agent-zero* OR user_agent.original:*agentzero* OR user_agent.original:*agent_zero*))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.reconnaissance", "attack.t1595"]
+license = "MIT"

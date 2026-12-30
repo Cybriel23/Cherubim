@@ -1,0 +1,7 @@
+// AI assistant or editor settings tampering
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// An AI assistant, agent or editor configuration file (for example MCP server configuration, assistant settings or hooks) is written by a process that is not the assistant or editor itself, which can indicate an attempt to add malicious MCP servers, hooks or instructions.
+DeviceFileEvents
+| where TimeGenerated > ago(1d)
+| where (((FolderPath contains "/.claude/settings" or FolderPath contains "/.cursor/mcp.json" or FolderPath contains "/claude_desktop_config.json" or FolderPath contains "/.mcp.json" or FolderPath contains "/.codex/config" or FolderPath contains "/.continue/config" or FolderPath contains "/.vscode/settings.json")) and not (((InitiatingProcessFolderPath endswith "/claude" or InitiatingProcessFolderPath endswith "/cursor" or InitiatingProcessFolderPath endswith "/code" or InitiatingProcessFolderPath endswith "/Code.exe" or InitiatingProcessFolderPath endswith "/Cursor.exe" or InitiatingProcessFolderPath endswith "/Claude.exe" or InitiatingProcessFolderPath endswith "/node" or InitiatingProcessFolderPath endswith "/node.exe"))))
+| order by TimeGenerated desc

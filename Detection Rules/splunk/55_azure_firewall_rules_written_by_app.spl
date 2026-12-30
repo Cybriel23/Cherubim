@@ -1,0 +1,4 @@
+# Firewall or network rules written by an application identity
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# Firewall or network rules written by an application identity.
+index=azure sourcetype=azure:activity ((identity.claim.idtyp="app") AND (operationName="*Microsoft.Sql/servers/firewallRules/write*" OR operationName="*Microsoft.Network/networkSecurityGroups/securityRules/write*" OR operationName="*Microsoft.KeyVault/vaults/write*")) `ddw_agentic_tuning`

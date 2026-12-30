@@ -1,0 +1,7 @@
+// Xalgorix framework marker in process command line
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// Process start whose image path or command line refers to the Xalgorix AI agent attack framework directory, package or launcher.
+DeviceProcessEvents
+| where TimeGenerated > ago(1d)
+| where (((ProcessCommandLine contains "xalgorix")) or ((FolderPath contains "xalgorix")))
+| order by TimeGenerated desc

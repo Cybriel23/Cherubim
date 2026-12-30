@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "An AI assistant, agent or editor configuration file (for example MCP server configuration, assistant settings or hooks) is written by a process that is not the assistant or editor itself, which can indicate an attempt to add malicious MCP servers, hooks or instructions."
+name = "AI assistant or editor settings tampering"
+risk_score = 73
+rule_id = "c88d7b03-b305-5e9c-b4cb-e1a576f819b8"
+severity = "high"
+type = "query"
+language = "lucene"
+index = ["logs-endpoint.events.file-*"]
+query = """
+(((file.path:*/.claude/settings* OR file.path:*/.cursor/mcp.json* OR file.path:*/claude_desktop_config.json* OR file.path:*/.mcp.json* OR file.path:*/.codex/config* OR file.path:*/.continue/config* OR file.path:*/.vscode/settings.json*)) AND NOT (((process.executable:*/claude OR process.executable:*/cursor OR process.executable:*/code OR process.executable:*/Code.exe OR process.executable:*/Cursor.exe OR process.executable:*/Claude.exe OR process.executable:*/node OR process.executable:*/node.exe))))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.persistence", "attack.t1546", "attack.defense_evasion", "attack.t1562"]
+license = "MIT"

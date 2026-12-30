@@ -1,0 +1,22 @@
+title: Xalgorix framework marker in HTTP User-Agent
+id: e86e3f51-5472-5b72-9d94-00efe0b0099e
+status: experimental
+description: Web request whose User-Agent contains a name used by the Xalgorix AI agent attack framework. Tune for legitimate tools that share
+  the name.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.reconnaissance
+- attack.t1595
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains:
+    - xalgorix
+  condition: selection
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: medium

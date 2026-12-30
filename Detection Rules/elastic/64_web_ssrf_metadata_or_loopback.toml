@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Cloud metadata or loopback address in request parameters in web server access logs."
+name = "Cloud metadata or loopback address in request parameters"
+risk_score = 73
+rule_id = "8b91295e-46fd-5704-b555-a05a0e857d7a"
+severity = "high"
+type = "query"
+language = "lucene"
+index = ["logs-nginx.access-*, logs-apache.access-*, logs-iis.access-*"]
+query = """
+((url.original:*169.254.169.254* OR url.original:*metadata.google.internal* OR url.original:*127.0.0.1* OR url.original:*localhost* OR url.original:*0.0.0.0* OR url.original:*[::1]* OR url.original:*0177.0.0.1* OR url.original:*2130706433*))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.initial_access", "attack.t1190"]
+license = "MIT"

@@ -1,0 +1,25 @@
+title: Role assumption refused, or organization admin role assumed, from an IAM user key
+id: f5be3dc8-877b-5bce-a7f8-f9f8755284da
+status: experimental
+description: Role assumption refused, or organization admin role assumed, from an IAM user key. Staff sign-ins through IAM Identity Center (AssumedRole
+  with an SSO issuer) and AWS service callers are not matched.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.privilege_escalation
+- attack.t1548
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: AssumeRole
+    userIdentity.type: IAMUser
+  sso:
+    userIdentity.arn|contains: AWSReservedSSO_
+  condition: selection and not sso
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: medium

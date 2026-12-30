@@ -1,0 +1,7 @@
+// Next.js revalidate or draft-mode POST
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// Next.js revalidate or draft-mode POST in web server access logs.
+union isfuzzy=true W3CIISLog, CommonSecurityLog, AzureDiagnostics
+| where TimeGenerated > ago(1d)
+| where ((RequestMethod =~ "POST") and (RequestUri contains "/api/revalidate" or RequestUri contains "/api/draft" or RequestUri contains "/api/preview" or RequestUri contains "/api/exit-preview"))
+| order by TimeGenerated desc

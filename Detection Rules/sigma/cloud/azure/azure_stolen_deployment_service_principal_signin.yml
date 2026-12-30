@@ -1,0 +1,27 @@
+title: Deployment service principal used from an unusual client
+id: f41b5c7b-6dda-5a3b-8ecf-024625bde3d6
+status: experimental
+description: Service principal sign-in by a deployment or automation identity from a command-line or script HTTP client, consistent with a stolen
+  deployment service principal used from outside Azure.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.initial_access
+- attack.t1078.004
+logsource:
+  product: azure
+  service: signinlogs
+detection:
+  selection:
+    servicePrincipalId|exists: true
+    userAgent|contains:
+    - curl/
+    - python-requests
+    - Go-http-client
+    - azure-cli
+  condition: selection
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

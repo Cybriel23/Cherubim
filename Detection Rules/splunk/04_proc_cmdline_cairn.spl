@@ -1,0 +1,4 @@
+# Cairn framework marker in process command line
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# Process start whose image path or command line refers to the Cairn AI agent attack framework directory, package or launcher.
+index=edr sourcetype=process (((process="*cairn*" OR process="*cairn-agent*")) OR ((process_path="*cairn*" OR process_path="*cairn-agent*"))) `ddw_agentic_tuning`

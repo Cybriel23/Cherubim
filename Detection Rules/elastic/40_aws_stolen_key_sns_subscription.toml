@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "SNS topic subscription added by an IAM user key or role session. Staff sign-ins through IAM Identity Center (AssumedRole with an SSO issuer) and AWS service callers are not matched."
+name = "SNS topic subscription added by an IAM user key or role session"
+risk_score = 47
+rule_id = "999f6697-9136-512b-b798-2180f39f5038"
+severity = "medium"
+type = "query"
+language = "lucene"
+index = ["logs-aws.cloudtrail-*"]
+query = """
+(((aws.cloudtrail.event_source:"sns.amazonaws.com") AND (event.action:"Subscribe") AND (aws.cloudtrail.user_identity.type:"IAMUser" OR aws.cloudtrail.user_identity.type:"AssumedRole")) AND NOT (((aws.cloudtrail.user_identity.arn:*AWSReservedSSO_*))))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.collection", "attack.t1530"]
+license = "MIT"

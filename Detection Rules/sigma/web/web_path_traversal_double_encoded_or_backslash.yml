@@ -1,0 +1,27 @@
+title: Double-encoded or backslash path traversal
+id: f4d2e369-3973-5c3e-98b3-2a5818649fdd
+status: experimental
+description: Double-encoded or backslash path traversal in web server access logs.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.initial_access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri|contains:
+    - '%252e%252e'
+    - '%252e%252e%252f'
+    - ..%255c
+    - ..%5c
+    - ..%5C
+    - ..\
+    - '%2e%2e%5c'
+  condition: selection
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

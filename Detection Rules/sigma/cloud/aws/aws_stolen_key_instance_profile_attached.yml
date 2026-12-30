@@ -1,0 +1,29 @@
+title: Instance profile attached or replaced by an IAM user key or role session
+id: e6c682cc-2000-58f2-a6fd-abffda9f6be5
+status: experimental
+description: Instance profile attached or replaced by an IAM user key or role session. Staff sign-ins through IAM Identity Center (AssumedRole
+  with an SSO issuer) and AWS service callers are not matched.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.privilege_escalation
+- attack.t1078.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+    - AssociateIamInstanceProfile
+    - ReplaceIamInstanceProfileAssociation
+    userIdentity.type:
+    - IAMUser
+    - AssumedRole
+  sso:
+    userIdentity.arn|contains: AWSReservedSSO_
+  condition: selection and not sso
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

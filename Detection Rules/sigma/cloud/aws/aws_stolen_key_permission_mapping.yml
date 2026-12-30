@@ -1,0 +1,31 @@
+title: Permission enumeration (SimulatePrincipalPolicy, GetAccountAuthorizationDetails) by an IAM user key or role session
+id: 2ea1bc23-0d0f-5218-b920-1499114552aa
+status: experimental
+description: Permission enumeration (SimulatePrincipalPolicy, GetAccountAuthorizationDetails) by an IAM user key or role session. Staff sign-ins
+  through IAM Identity Center (AssumedRole with an SSO issuer) and AWS service callers are not matched.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.discovery
+- attack.t1069.003
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+    - SimulatePrincipalPolicy
+    - GetAccountAuthorizationDetails
+    - ListAttachedUserPolicies
+    - ListAttachedRolePolicies
+    userIdentity.type:
+    - IAMUser
+    - AssumedRole
+  sso:
+    userIdentity.arn|contains: AWSReservedSSO_
+  condition: selection and not sso
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: medium

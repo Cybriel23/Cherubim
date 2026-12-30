@@ -1,0 +1,30 @@
+title: Database or volume snapshot restored, shared or made public by an IAM user key or role session
+id: e225b828-d788-5138-9372-901248d0e3d9
+status: experimental
+description: Database or volume snapshot restored, shared or made public by an IAM user key or role session. Staff sign-ins through IAM Identity
+  Center (AssumedRole with an SSO issuer) and AWS service callers are not matched.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.exfiltration
+- attack.t1537
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+    - ModifyDBSnapshotAttribute
+    - ModifySnapshotAttribute
+    - RestoreDBInstanceFromDBSnapshot
+    userIdentity.type:
+    - IAMUser
+    - AssumedRole
+  sso:
+    userIdentity.arn|contains: AWSReservedSSO_
+  condition: selection and not sso
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

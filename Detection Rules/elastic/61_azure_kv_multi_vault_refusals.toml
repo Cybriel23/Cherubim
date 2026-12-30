@@ -1,0 +1,22 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Correlation: one application identity is refused (Forbidden or Unauthorized) on three or more distinct key vaults within one hour."
+name = "One identity refused on three or more key vaults"
+risk_score = 47
+rule_id = "a1904520-9737-5eee-8045-3baea87f843e"
+severity = "medium"
+type = "esql"
+language = "esql"
+index = ["logs-azure.platformlogs-*"]
+query = """
+FROM logs-azure.platformlogs-*
+| WHERE ((azure.platformlogs.identity.claim.idtyp == "app") and (azure.platformlogs.result_type == "Forbidden" OR azure.platformlogs.result_type == "Unauthorized"))
+| STATS event_count = COUNT(*), distinct_count = COUNT_DISTINCT(azure.platformlogs.resource_id) BY azure.platformlogs.identity.claim.appid, bucket = BUCKET(@timestamp, 1h)
+| WHERE distinct_count >= 3
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.discovery", "attack.t1526"]
+license = "MIT"

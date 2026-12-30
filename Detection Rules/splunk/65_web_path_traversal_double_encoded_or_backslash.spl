@@ -1,0 +1,4 @@
+# Double-encoded or backslash path traversal
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# Double-encoded or backslash path traversal in web server access logs.
+index=web sourcetype=*access* ((uri="*%252e%252e*" OR uri="*%252e%252e%252f*" OR uri="*..%255c*" OR uri="*..%5c*" OR uri="*..%5C*" OR uri="*..\*" OR uri="*%2e%2e%5c*")) `ddw_agentic_tuning`

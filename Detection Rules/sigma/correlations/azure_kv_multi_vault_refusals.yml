@@ -1,0 +1,26 @@
+title: One identity refused on three or more key vaults
+id: a1904520-9737-5eee-8045-3baea87f843e
+status: experimental
+description: 'Correlation: one application identity is refused (Forbidden or Unauthorized) on three or more distinct key vaults within one hour.'
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.discovery
+- attack.t1526
+logsource:
+  product: azure
+correlation:
+  type: value_count
+  rules:
+  - ab2605fd-c2f3-51ad-956f-1a94f1e3af98
+  group-by:
+  - identity.claim.appid
+  timespan: 1h
+  condition:
+    field: resourceId
+    gte: 3
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: medium

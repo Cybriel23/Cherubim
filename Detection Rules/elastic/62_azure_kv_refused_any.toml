@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Base rule for the multi-vault refusal correlation: a Key Vault request refused for an application identity."
+name = "Key Vault request refused for an application identity"
+risk_score = 21
+rule_id = "ab2605fd-c2f3-51ad-956f-1a94f1e3af98"
+severity = "low"
+type = "query"
+language = "lucene"
+index = ["logs-azure.platformlogs-*"]
+query = """
+((azure.platformlogs.identity.claim.idtyp:"app") AND (azure.platformlogs.result_type:"Forbidden" OR azure.platformlogs.result_type:"Unauthorized"))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.discovery", "attack.t1526"]
+license = "MIT"

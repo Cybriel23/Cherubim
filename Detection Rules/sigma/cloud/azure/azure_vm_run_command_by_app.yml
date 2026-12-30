@@ -1,0 +1,21 @@
+title: Virtual machine run command issued by an application identity
+id: 0835aa4e-db04-56a7-907f-93721d908d76
+status: experimental
+description: Virtual machine run command issued by an application identity.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.execution
+- attack.t1651
+logsource:
+  product: azure
+detection:
+  selection:
+    identity.claim.idtyp: app
+    operationName|contains: Microsoft.Compute/virtualMachines/runCommand/action
+  condition: selection
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

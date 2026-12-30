@@ -1,0 +1,7 @@
+// Agent Zero framework marker in process command line
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// Process start whose image path or command line refers to the Agent Zero AI agent attack framework directory, package or launcher.
+DeviceProcessEvents
+| where TimeGenerated > ago(1d)
+| where (((ProcessCommandLine contains "agent-zero" or ProcessCommandLine contains "agentzero" or ProcessCommandLine contains "agent_zero")) or ((FolderPath contains "agent-zero" or FolderPath contains "agentzero" or FolderPath contains "agent_zero")))
+| order by TimeGenerated desc

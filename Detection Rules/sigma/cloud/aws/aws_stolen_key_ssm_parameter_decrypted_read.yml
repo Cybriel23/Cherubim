@@ -1,0 +1,32 @@
+title: Decrypted SSM parameter read by an IAM user key or role session
+id: 62d88547-cb69-5697-9d1d-902f73f9ed78
+status: experimental
+description: Decrypted SSM parameter read by an IAM user key or role session. Staff sign-ins through IAM Identity Center (AssumedRole with an
+  SSO issuer) and AWS service callers are not matched.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.credential_access
+- attack.t1555
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: ssm.amazonaws.com
+    eventName:
+    - GetParameter
+    - GetParameters
+    - GetParametersByPath
+    requestParameters.withDecryption: true
+    userIdentity.type:
+    - IAMUser
+    - AssumedRole
+  sso:
+    userIdentity.arn|contains: AWSReservedSSO_
+  condition: selection and not sso
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

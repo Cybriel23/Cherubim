@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Web request whose User-Agent contains a name used by the CLPZ AI agent attack framework. Tune for legitimate tools that share the name."
+name = "CLPZ framework marker in HTTP User-Agent"
+risk_score = 47
+rule_id = "4e54ca91-95fd-5c56-95de-1f421209bf5c"
+severity = "medium"
+type = "query"
+language = "lucene"
+index = ["logs-nginx.access-*, logs-apache.access-*, logs-iis.access-*"]
+query = """
+((user_agent.original:*clpz*))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.reconnaissance", "attack.t1595"]
+license = "MIT"

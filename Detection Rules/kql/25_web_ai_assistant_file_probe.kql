@@ -1,0 +1,7 @@
+// Probe for AI assistant, MCP or agent configuration files
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// Web request for AI assistant or agent configuration files such as MCP server configuration, assistant instruction files or agent settings, which automated agent tooling enumerates.
+union isfuzzy=true W3CIISLog, CommonSecurityLog, AzureDiagnostics
+| where TimeGenerated > ago(1d)
+| where ((RequestUri contains "/.cursor/" or RequestUri contains "/.claude/" or RequestUri contains "/mcp.json" or RequestUri contains "/.mcp/" or RequestUri contains "/agents.md" or RequestUri contains "/.agent/" or RequestUri contains "/claude_desktop_config.json"))
+| order by TimeGenerated desc

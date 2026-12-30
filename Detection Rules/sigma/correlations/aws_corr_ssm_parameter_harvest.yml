@@ -1,0 +1,26 @@
+title: SSM parameter harvest by one IAM user key or role session
+id: 53c074a8-9880-59b0-a860-0ef16d283f54
+status: experimental
+description: 'Correlation: ssm parameter harvest by one iam user key or role session reaches 5 within 1h.'
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.credential_access
+- attack.t1555
+logsource:
+  product: aws
+  service: cloudtrail
+correlation:
+  type: event_count
+  rules:
+  - 62d88547-cb69-5697-9d1d-902f73f9ed78
+  group-by:
+  - userIdentity.arn
+  timespan: 1h
+  condition:
+    gte: 5
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

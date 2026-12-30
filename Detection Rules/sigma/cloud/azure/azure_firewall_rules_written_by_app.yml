@@ -1,0 +1,24 @@
+title: Firewall or network rules written by an application identity
+id: 6c7b1776-ac3a-5ad3-ae9e-1071c55edb3d
+status: experimental
+description: Firewall or network rules written by an application identity.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.defense_evasion
+- attack.t1562.007
+logsource:
+  product: azure
+detection:
+  selection:
+    identity.claim.idtyp: app
+    operationName|contains:
+    - Microsoft.Sql/servers/firewallRules/write
+    - Microsoft.Network/networkSecurityGroups/securityRules/write
+    - Microsoft.KeyVault/vaults/write
+  condition: selection
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

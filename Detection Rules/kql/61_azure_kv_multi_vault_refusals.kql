@@ -1,0 +1,9 @@
+// One identity refused on three or more key vaults
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// Correlation: one application identity is refused (Forbidden or Unauthorized) on three or more distinct key vaults within one hour.
+AZKVAuditLogs
+| where TimeGenerated > ago(1d)
+| where ((identity_claim_idtyp_s =~ "app") and (resultType in~ ("Forbidden", "Unauthorized")))
+| summarize EventCount = count(), DistinctCount = dcount(resourceId), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by tostring(identity_claim_appid_g), bin(TimeGenerated, 1h)
+| where DistinctCount >= 3
+| order by LastSeen desc

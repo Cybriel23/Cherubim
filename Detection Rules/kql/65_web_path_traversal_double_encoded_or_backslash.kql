@@ -1,0 +1,7 @@
+// Double-encoded or backslash path traversal
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// Double-encoded or backslash path traversal in web server access logs.
+union isfuzzy=true W3CIISLog, CommonSecurityLog, AzureDiagnostics
+| where TimeGenerated > ago(1d)
+| where ((RequestUri contains "%252e%252e" or RequestUri contains "%252e%252e%252f" or RequestUri contains "..%255c" or RequestUri contains "..%5c" or RequestUri contains "..%5C" or RequestUri contains "..\\" or RequestUri contains "%2e%2e%5c"))
+| order by TimeGenerated desc

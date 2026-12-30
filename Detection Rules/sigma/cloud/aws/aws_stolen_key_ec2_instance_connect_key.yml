@@ -1,0 +1,28 @@
+title: EC2 Instance Connect SSH key pushed by an IAM user key or role session
+id: d9a149f5-bd5e-53cb-861c-274832b6d8e2
+status: experimental
+description: EC2 Instance Connect SSH key pushed by an IAM user key or role session. Staff sign-ins through IAM Identity Center (AssumedRole with
+  an SSO issuer) and AWS service callers are not matched.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.lateral_movement
+- attack.t1021.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: ec2-instance-connect.amazonaws.com
+    eventName: SendSSHPublicKey
+    userIdentity.type:
+    - IAMUser
+    - AssumedRole
+  sso:
+    userIdentity.arn|contains: AWSReservedSSO_
+  condition: selection and not sso
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

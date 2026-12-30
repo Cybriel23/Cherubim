@@ -1,0 +1,4 @@
+# Deployment service principal used from an unusual client
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# Service principal sign-in by a deployment or automation identity from a command-line or script HTTP client, consistent with a stolen deployment service principal used from outside Azure.
+index=azure sourcetype=azure:aad:sp ((isnotnull(servicePrincipalId)) AND (userAgent="*curl/*" OR userAgent="*python-requests*" OR userAgent="*Go-http-client*" OR userAgent="*azure-cli*")) `ddw_agentic_tuning`

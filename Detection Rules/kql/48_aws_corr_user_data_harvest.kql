@@ -1,0 +1,9 @@
+// EC2 user data harvest by one IAM user key or role session
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// Correlation: ec2 user data harvest by one iam user key or role session reaches 10 within 1h.
+AWSCloudTrail
+| where TimeGenerated > ago(1d)
+| where (((eventName in~ ("DescribeInstanceAttribute", "ModifyInstanceAttribute")) and (userIdentity.type in~ ("IAMUser", "AssumedRole"))) and not (((userIdentity.arn contains "AWSReservedSSO_"))))
+| summarize EventCount = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by userIdentity.arn, bin(TimeGenerated, 1h)
+| where EventCount >= 10
+| order by LastSeen desc

@@ -1,0 +1,24 @@
+title: Agent Zero framework marker in HTTP User-Agent
+id: e02242c8-cbbc-5f05-a850-22eeca5180b9
+status: experimental
+description: Web request whose User-Agent contains a name used by the Agent Zero AI agent attack framework. Tune for legitimate tools that share
+  the name.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.reconnaissance
+- attack.t1595
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains:
+    - agent-zero
+    - agentzero
+    - agent_zero
+  condition: selection
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: medium

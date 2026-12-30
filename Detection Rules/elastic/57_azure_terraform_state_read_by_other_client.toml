@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Terraform state blob read by a client other than Terraform."
+name = "Terraform state blob read by a client other than Terraform"
+risk_score = 73
+rule_id = "5bc2d680-9dbf-59a4-b530-c2fe336ba2a2"
+severity = "high"
+type = "query"
+language = "lucene"
+index = ["logs-azure.platformlogs-*"]
+query = """
+(((azure.platformlogs.operation_name:"GetBlob") AND (objectKey:*.tfstate*)) AND NOT (((userAgentHeader:*Terraform*))))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.credential_access", "attack.t1552.001"]
+license = "MIT"

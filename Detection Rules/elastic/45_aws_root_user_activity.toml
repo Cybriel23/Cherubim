@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Any CloudTrail event made by the AWS account root user, other than routine console sign-in noise from AWS services."
+name = "AWS root user activity"
+risk_score = 73
+rule_id = "217ca95a-7039-5d0b-98a0-ee6e72606470"
+severity = "high"
+type = "query"
+language = "lucene"
+index = ["logs-aws.cloudtrail-*"]
+query = """
+((aws.cloudtrail.user_identity.type:"Root"))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.privilege_escalation", "attack.t1078.004"]
+license = "MIT"

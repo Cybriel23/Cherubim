@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "IAM persistence (new user, access key, login profile or policy attachment) by an IAM user key or role session. Staff sign-ins through IAM Identity Center (AssumedRole with an SSO issuer) and AWS service callers are not matched."
+name = "IAM persistence (new user, access key, login profile or policy attachment) by an IAM user key or role session"
+risk_score = 73
+rule_id = "4b5fcf5e-90e3-524a-94ee-2f184ff4d038"
+severity = "high"
+type = "query"
+language = "lucene"
+index = ["logs-aws.cloudtrail-*"]
+query = """
+(((aws.cloudtrail.event_source:"iam.amazonaws.com") AND (event.action:"CreateUser" OR event.action:"CreateAccessKey" OR event.action:"CreateLoginProfile" OR event.action:"AttachUserPolicy" OR event.action:"AttachRolePolicy" OR event.action:"PutUserPolicy" OR event.action:"PutRolePolicy" OR event.action:"UpdateAssumeRolePolicy") AND (aws.cloudtrail.user_identity.type:"IAMUser" OR aws.cloudtrail.user_identity.type:"AssumedRole")) AND NOT (((aws.cloudtrail.user_identity.arn:*AWSReservedSSO_*))))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.persistence", "attack.t1098.001"]
+license = "MIT"

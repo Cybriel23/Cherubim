@@ -1,0 +1,4 @@
+# Probe for AI assistant, MCP or agent configuration files
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# Web request for AI assistant or agent configuration files such as MCP server configuration, assistant instruction files or agent settings, which automated agent tooling enumerates.
+index=web sourcetype=*access* ((uri="*/.cursor/*" OR uri="*/.claude/*" OR uri="*/mcp.json*" OR uri="*/.mcp/*" OR uri="*/agents.md*" OR uri="*/.agent/*" OR uri="*/claude_desktop_config.json*")) `ddw_agentic_tuning`

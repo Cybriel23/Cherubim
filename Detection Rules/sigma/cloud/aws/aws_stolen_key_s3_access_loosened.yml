@@ -1,0 +1,32 @@
+title: S3 bucket policy, ACL or public access block loosened by an IAM user key or role session
+id: ba63e0a0-25a0-5945-aae5-4bfaae774048
+status: experimental
+description: S3 bucket policy, ACL or public access block loosened by an IAM user key or role session. Staff sign-ins through IAM Identity Center
+  (AssumedRole with an SSO issuer) and AWS service callers are not matched.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.exfiltration
+- attack.t1537
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: s3.amazonaws.com
+    eventName:
+    - PutBucketPolicy
+    - PutBucketAcl
+    - DeletePublicAccessBlock
+    - PutBucketPublicAccessBlock
+    userIdentity.type:
+    - IAMUser
+    - AssumedRole
+  sso:
+    userIdentity.arn|contains: AWSReservedSSO_
+  condition: selection and not sso
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

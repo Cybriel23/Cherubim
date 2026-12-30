@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Role assumption refused, or organization admin role assumed, from an IAM user key. Staff sign-ins through IAM Identity Center (AssumedRole with an SSO issuer) and AWS service callers are not matched."
+name = "Role assumption refused, or organization admin role assumed, from an IAM user key"
+risk_score = 47
+rule_id = "f5be3dc8-877b-5bce-a7f8-f9f8755284da"
+severity = "medium"
+type = "query"
+language = "lucene"
+index = ["logs-aws.cloudtrail-*"]
+query = """
+(((event.action:"AssumeRole") AND (aws.cloudtrail.user_identity.type:"IAMUser")) AND NOT (((aws.cloudtrail.user_identity.arn:*AWSReservedSSO_*))))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.privilege_escalation", "attack.t1548"]
+license = "MIT"

@@ -1,0 +1,24 @@
+title: Hermes Agent framework marker in process command line
+id: 489a9f22-a5cc-52d1-937b-bf3d10592136
+status: experimental
+description: Process start whose image path or command line refers to the Hermes Agent AI agent attack framework directory, package or launcher.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains: &id001
+    - hermes-agent
+    - hermesagent
+  selection_image:
+    Image|contains: *id001
+  condition: selection or selection_image
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

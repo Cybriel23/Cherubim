@@ -1,0 +1,23 @@
+title: Hermes Agent framework marker in HTTP User-Agent
+id: e1d934c9-084a-5094-9778-6ba60768037b
+status: experimental
+description: Web request whose User-Agent contains a name used by the Hermes Agent AI agent attack framework. Tune for legitimate tools that share
+  the name.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.reconnaissance
+- attack.t1595
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains:
+    - hermes-agent
+    - hermesagent
+  condition: selection
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: medium

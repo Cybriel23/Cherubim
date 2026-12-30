@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Next.js revalidate or draft-mode POST in web server access logs."
+name = "Next.js revalidate or draft-mode POST"
+risk_score = 47
+rule_id = "1db2b04c-d3d9-5543-8abe-205e1b3dba92"
+severity = "medium"
+type = "query"
+language = "lucene"
+index = ["logs-nginx.access-*, logs-apache.access-*, logs-iis.access-*"]
+query = """
+((http.request.method:"POST") AND (url.original:*/api/revalidate* OR url.original:*/api/draft* OR url.original:*/api/preview* OR url.original:*/api/exit-preview*))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.initial_access", "attack.t1190"]
+license = "MIT"

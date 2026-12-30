@@ -1,0 +1,7 @@
+// Firewall or network rules written by an application identity
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// Firewall or network rules written by an application identity.
+AzureActivity
+| where TimeGenerated > ago(1d)
+| where ((tostring(parse_json(tostring(Claims)).idtyp) =~ "app") and (operationName contains "Microsoft.Sql/servers/firewallRules/write" or operationName contains "Microsoft.Network/networkSecurityGroups/securityRules/write" or operationName contains "Microsoft.KeyVault/vaults/write"))
+| order by TimeGenerated desc

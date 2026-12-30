@@ -1,0 +1,24 @@
+title: Terraform state blob read by a client other than Terraform
+id: 5bc2d680-9dbf-59a4-b530-c2fe336ba2a2
+status: experimental
+description: Terraform state blob read by a client other than Terraform.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.credential_access
+- attack.t1552.001
+logsource:
+  product: azure
+detection:
+  selection:
+    operationName: GetBlob
+    objectKey|contains:
+    - .tfstate
+  terraform:
+    userAgentHeader|contains: Terraform
+  condition: selection and not terraform
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

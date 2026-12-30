@@ -1,0 +1,7 @@
+// Federation or session token minted from a long-term key
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// Federation or session token minted from a long-term key. Staff sign-ins through IAM Identity Center (AssumedRole with an SSO issuer) and AWS service callers are not matched.
+AWSCloudTrail
+| where TimeGenerated > ago(1d)
+| where (((eventSource =~ "sts.amazonaws.com") and (eventName in~ ("GetFederationToken", "GetSessionToken")) and (userIdentity.type =~ "IAMUser")) and not (((userIdentity.arn contains "AWSReservedSSO_"))))
+| order by TimeGenerated desc

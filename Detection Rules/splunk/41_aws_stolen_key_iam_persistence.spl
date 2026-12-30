@@ -1,0 +1,4 @@
+# IAM persistence (new user, access key, login profile or policy attachment) by an IAM user key or role session
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# IAM persistence (new user, access key, login profile or policy attachment) by an IAM user key or role session. Staff sign-ins through IAM Identity Center (AssumedRole with an SSO issuer) and AWS service callers are not matched.
+index=aws sourcetype=aws:cloudtrail (((eventSource="iam.amazonaws.com") AND (eventName="CreateUser" OR eventName="CreateAccessKey" OR eventName="CreateLoginProfile" OR eventName="AttachUserPolicy" OR eventName="AttachRolePolicy" OR eventName="PutUserPolicy" OR eventName="PutRolePolicy" OR eventName="UpdateAssumeRolePolicy") AND (userIdentity.type="IAMUser" OR userIdentity.type="AssumedRole")) AND NOT (((userIdentity.arn="*AWSReservedSSO_*")))) `ddw_aws_cloudtrail`

@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Web request for AI assistant or agent configuration files such as MCP server configuration, assistant instruction files or agent settings, which automated agent tooling enumerates."
+name = "Probe for AI assistant, MCP or agent configuration files"
+risk_score = 47
+rule_id = "6c467701-8369-59eb-a1eb-845f73e88ac2"
+severity = "medium"
+type = "query"
+language = "lucene"
+index = ["logs-nginx.access-*, logs-apache.access-*, logs-iis.access-*"]
+query = """
+((url.original:*/.cursor/* OR url.original:*/.claude/* OR url.original:*/mcp.json* OR url.original:*/.mcp/* OR url.original:*/agents.md* OR url.original:*/.agent/* OR url.original:*/claude_desktop_config.json*))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.reconnaissance", "attack.t1595.003"]
+license = "MIT"

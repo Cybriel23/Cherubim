@@ -1,0 +1,4 @@
+# AI assistant or editor settings tampering
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# An AI assistant, agent or editor configuration file (for example MCP server configuration, assistant settings or hooks) is written by a process that is not the assistant or editor itself, which can indicate an attempt to add malicious MCP servers, hooks or instructions.
+index=edr sourcetype=file (((file_path="*/.claude/settings*" OR file_path="*/.cursor/mcp.json*" OR file_path="*/claude_desktop_config.json*" OR file_path="*/.mcp.json*" OR file_path="*/.codex/config*" OR file_path="*/.continue/config*" OR file_path="*/.vscode/settings.json*")) AND NOT (((process_path="*/claude" OR process_path="*/cursor" OR process_path="*/code" OR process_path="*/Code.exe" OR process_path="*/Cursor.exe" OR process_path="*/Claude.exe" OR process_path="*/node" OR process_path="*/node.exe")))) `ddw_agentic_tuning`

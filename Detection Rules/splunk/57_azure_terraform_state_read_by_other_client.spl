@@ -1,0 +1,4 @@
+# Terraform state blob read by a client other than Terraform
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# Terraform state blob read by a client other than Terraform.
+index=azure sourcetype=azure:storage:blob (((operationName="GetBlob") AND (objectKey="*.tfstate*")) AND NOT (((userAgentHeader="*Terraform*")))) `ddw_azure_storage`

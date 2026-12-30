@@ -1,0 +1,29 @@
+title: Snapshot or table export to S3 started by an IAM user key or role session
+id: d323e969-330b-5cd0-b460-3a3361c64e04
+status: experimental
+description: Snapshot or table export to S3 started by an IAM user key or role session. Staff sign-ins through IAM Identity Center (AssumedRole
+  with an SSO issuer) and AWS service callers are not matched.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.exfiltration
+- attack.t1537
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+    - StartExportTask
+    - ExportTableToPointInTime
+    userIdentity.type:
+    - IAMUser
+    - AssumedRole
+  sso:
+    userIdentity.arn|contains: AWSReservedSSO_
+  condition: selection and not sso
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Process start whose image path or command line refers to the RedAmon AI agent attack framework directory, package or launcher."
+name = "RedAmon framework marker in process command line"
+risk_score = 73
+rule_id = "94cfa244-a9c7-56b6-b6ec-db37e6d539de"
+severity = "high"
+type = "query"
+language = "lucene"
+index = ["logs-endpoint.events.process-*"]
+query = """
+(((process.command_line:*redamon*)) OR ((process.executable:*redamon*)))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.execution", "attack.t1059"]
+license = "MIT"

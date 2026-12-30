@@ -1,0 +1,7 @@
+// ARTEX framework marker in process command line
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// Process start whose image path or command line refers to the ARTEX AI agent attack framework directory, package or launcher.
+DeviceProcessEvents
+| where TimeGenerated > ago(1d)
+| where (((ProcessCommandLine contains "artex" or ProcessCommandLine contains "artex-agent" or ProcessCommandLine contains "artex/")) or ((FolderPath contains "artex" or FolderPath contains "artex-agent" or FolderPath contains "artex/")))
+| order by TimeGenerated desc

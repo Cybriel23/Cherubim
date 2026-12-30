@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Web request whose User-Agent contains a name used by the HexStrike AI agent attack framework. Tune for legitimate tools that share the name."
+name = "HexStrike framework marker in HTTP User-Agent"
+risk_score = 47
+rule_id = "ceb323a6-3e17-5880-a106-30123f9bd276"
+severity = "medium"
+type = "query"
+language = "lucene"
+index = ["logs-nginx.access-*, logs-apache.access-*, logs-iis.access-*"]
+query = """
+((user_agent.original:*hexstrike* OR user_agent.original:*hexstrike-ai*))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.reconnaissance", "attack.t1595"]
+license = "MIT"

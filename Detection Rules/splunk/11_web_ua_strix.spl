@@ -1,0 +1,4 @@
+# Strix framework marker in HTTP User-Agent
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# Web request whose User-Agent contains a name used by the Strix AI agent attack framework. Tune for legitimate tools that share the name.
+index=web sourcetype=*access* ((http_user_agent="*strix-agent*" OR http_user_agent="*usestrix*")) `ddw_agentic_tuning`

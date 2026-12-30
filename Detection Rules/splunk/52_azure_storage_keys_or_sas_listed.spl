@@ -1,0 +1,4 @@
+# Storage account keys or SAS listed by an application identity
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# Storage account keys or SAS listed by an application identity.
+index=azure sourcetype=azure:activity ((identity.claim.idtyp="app") AND (operationName="*Microsoft.Storage/storageAccounts/listKeys/action*" OR operationName="*Microsoft.Storage/storageAccounts/ListAccountSas/action*" OR operationName="*Microsoft.Storage/storageAccounts/ListServiceSas/action*")) `ddw_agentic_tuning`

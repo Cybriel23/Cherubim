@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Virtual machine run command issued by an application identity."
+name = "Virtual machine run command issued by an application identity"
+risk_score = 73
+rule_id = "0835aa4e-db04-56a7-907f-93721d908d76"
+severity = "high"
+type = "query"
+language = "lucene"
+index = ["logs-azure.activitylogs-*"]
+query = """
+((azure.identity.claims.idtyp:"app") AND (event.action:*Microsoft.Compute/virtualMachines/runCommand/action*))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.execution", "attack.t1651"]
+license = "MIT"

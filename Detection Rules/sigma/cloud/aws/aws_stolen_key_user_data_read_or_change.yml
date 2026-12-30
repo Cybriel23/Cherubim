@@ -1,0 +1,29 @@
+title: EC2 user data read or changed by an IAM user key or role session
+id: 9c49e1cf-c8c5-57fe-8439-2fdeb089db02
+status: experimental
+description: EC2 user data read or changed by an IAM user key or role session. Staff sign-ins through IAM Identity Center (AssumedRole with an
+  SSO issuer) and AWS service callers are not matched.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.credential_access
+- attack.t1552.005
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+    - DescribeInstanceAttribute
+    - ModifyInstanceAttribute
+    userIdentity.type:
+    - IAMUser
+    - AssumedRole
+  sso:
+    userIdentity.arn|contains: AWSReservedSSO_
+  condition: selection and not sso
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: medium

@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Double-encoded or backslash path traversal in web server access logs."
+name = "Double-encoded or backslash path traversal"
+risk_score = 73
+rule_id = "f4d2e369-3973-5c3e-98b3-2a5818649fdd"
+severity = "high"
+type = "query"
+language = "lucene"
+index = ["logs-nginx.access-*, logs-apache.access-*, logs-iis.access-*"]
+query = """
+((url.original:*%252e%252e* OR url.original:*%252e%252e%252f* OR url.original:*..%255c* OR url.original:*..%5c* OR url.original:*..%5C* OR url.original:*..\\* OR url.original:*%2e%2e%5c*))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.initial_access", "attack.t1190"]
+license = "MIT"

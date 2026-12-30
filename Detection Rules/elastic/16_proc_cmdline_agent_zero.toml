@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Process start whose image path or command line refers to the Agent Zero AI agent attack framework directory, package or launcher."
+name = "Agent Zero framework marker in process command line"
+risk_score = 73
+rule_id = "0b05b698-1ceb-5cc8-8954-f5196a74d5cb"
+severity = "high"
+type = "query"
+language = "lucene"
+index = ["logs-endpoint.events.process-*"]
+query = """
+(((process.command_line:*agent-zero* OR process.command_line:*agentzero* OR process.command_line:*agent_zero*)) OR ((process.executable:*agent-zero* OR process.executable:*agentzero* OR process.executable:*agent_zero*)))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.execution", "attack.t1059"]
+license = "MIT"

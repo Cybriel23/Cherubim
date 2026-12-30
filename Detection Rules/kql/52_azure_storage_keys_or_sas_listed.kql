@@ -1,0 +1,7 @@
+// Storage account keys or SAS listed by an application identity
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// Storage account keys or SAS listed by an application identity.
+AzureActivity
+| where TimeGenerated > ago(1d)
+| where ((tostring(parse_json(tostring(Claims)).idtyp) =~ "app") and (operationName contains "Microsoft.Storage/storageAccounts/listKeys/action" or operationName contains "Microsoft.Storage/storageAccounts/ListAccountSas/action" or operationName contains "Microsoft.Storage/storageAccounts/ListServiceSas/action"))
+| order by TimeGenerated desc

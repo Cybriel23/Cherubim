@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Security log and detector reads by an IAM user key or role session. Staff sign-ins through IAM Identity Center (AssumedRole with an SSO issuer) and AWS service callers are not matched."
+name = "Security log and detector reads by an IAM user key or role session"
+risk_score = 21
+rule_id = "92b531d8-7be6-5f0e-b2e0-d38cbf82df6c"
+severity = "low"
+type = "query"
+language = "lucene"
+index = ["logs-aws.cloudtrail-*"]
+query = """
+(((event.action:"LookupEvents" OR event.action:"ListDetectors" OR event.action:"GetDetector" OR event.action:"DescribeTrails" OR event.action:"GetTrailStatus") AND (aws.cloudtrail.user_identity.type:"IAMUser" OR aws.cloudtrail.user_identity.type:"AssumedRole")) AND NOT (((aws.cloudtrail.user_identity.arn:*AWSReservedSSO_*))))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.discovery", "attack.t1526"]
+license = "MIT"

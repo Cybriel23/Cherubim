@@ -1,0 +1,7 @@
+# Burst of AI agent framework requests from one source
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# Correlation: one client address sends 20 or more requests carrying an AI agent framework marker within 5 minutes.
+index=web sourcetype=*access* (((http_user_agent="*artex*" OR http_user_agent="*artex-agent*" OR http_user_agent="*artex/*")) OR ((http_user_agent="*cairn*" OR http_user_agent="*cairn-agent*")) OR ((http_user_agent="*pentagi*")) OR ((http_user_agent="*hexstrike*" OR http_user_agent="*hexstrike-ai*")) OR ((http_user_agent="*cyberstrikeai*" OR http_user_agent="*cyberstrike-ai*")) OR ((http_user_agent="*strix-agent*" OR http_user_agent="*usestrix*")) OR ((http_user_agent="*hermes-agent*" OR http_user_agent="*hermesagent*")) OR ((http_user_agent="*agent-zero*" OR http_user_agent="*agentzero*" OR http_user_agent="*agent_zero*")) OR ((http_user_agent="*redamon*")) OR ((http_user_agent="*xalgorix*")) OR ((http_user_agent="*pentest-swarm*" OR http_user_agent="*pentestswarm*" OR http_user_agent="*pentest_swarm*")) OR ((http_user_agent="*clpz*"))) `ddw_agentic_tuning`
+| bin _time span=5m
+| stats count as event_count min(_time) as first_seen max(_time) as last_seen by _time, src_ip
+| where event_count >= 20

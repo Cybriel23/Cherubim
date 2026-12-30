@@ -1,0 +1,7 @@
+# SSM parameter harvest by one IAM user key or role session
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# Correlation: ssm parameter harvest by one iam user key or role session reaches 5 within 1h.
+index=aws sourcetype=aws:cloudtrail (((eventSource="ssm.amazonaws.com") and (eventName="GetParameter" OR eventName="GetParameters" OR eventName="GetParametersByPath") and (requestParameters.withDecryption=true) and (userIdentity.type="IAMUser" OR userIdentity.type="AssumedRole")) and not (((userIdentity.arn="*AWSReservedSSO_*")))) `ddw_aws_cloudtrail`
+| bin _time span=1h
+| stats count as event_count min(_time) as first_seen max(_time) as last_seen by _time, userIdentity.arn
+| where event_count >= 5

@@ -1,0 +1,22 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Correlation: ssm parameter harvest by one iam user key or role session reaches 5 within 1h."
+name = "SSM parameter harvest by one IAM user key or role session"
+risk_score = 73
+rule_id = "53c074a8-9880-59b0-a860-0ef16d283f54"
+severity = "high"
+type = "esql"
+language = "esql"
+index = ["logs-aws.cloudtrail-*"]
+query = """
+FROM logs-aws.cloudtrail-*
+| WHERE (((aws.cloudtrail.event_source == "ssm.amazonaws.com") and (event.action == "GetParameter" OR event.action == "GetParameters" OR event.action == "GetParametersByPath") and (aws.cloudtrail.request_parameters == true) and (aws.cloudtrail.user_identity.type == "IAMUser" OR aws.cloudtrail.user_identity.type == "AssumedRole")) and not (((aws.cloudtrail.user_identity.arn LIKE "*AWSReservedSSO_*"))))
+| STATS event_count = COUNT(*) BY aws.cloudtrail.user_identity.arn, bucket = BUCKET(@timestamp, 1h)
+| WHERE event_count >= 5
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.credential_access", "attack.t1555"]
+license = "MIT"

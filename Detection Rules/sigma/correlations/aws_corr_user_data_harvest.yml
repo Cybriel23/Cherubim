@@ -1,0 +1,26 @@
+title: EC2 user data harvest by one IAM user key or role session
+id: 849e3015-ec85-5cf8-b4dd-8eb67cf47581
+status: experimental
+description: 'Correlation: ec2 user data harvest by one iam user key or role session reaches 10 within 1h.'
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.credential_access
+- attack.t1552.005
+logsource:
+  product: aws
+  service: cloudtrail
+correlation:
+  type: event_count
+  rules:
+  - 9c49e1cf-c8c5-57fe-8439-2fdeb089db02
+  group-by:
+  - userIdentity.arn
+  timespan: 1h
+  condition:
+    gte: 10
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

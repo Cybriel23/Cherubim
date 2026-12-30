@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "CloudTrail, GuardDuty or Config logging stopped or deleted by an IAM user key or role session. Staff sign-ins through IAM Identity Center (AssumedRole with an SSO issuer) and AWS service callers are not matched."
+name = "CloudTrail, GuardDuty or Config logging stopped or deleted by an IAM user key or role session"
+risk_score = 99
+rule_id = "5f4f8295-fe18-574f-81a8-02b84f1a8be2"
+severity = "critical"
+type = "query"
+language = "lucene"
+index = ["logs-aws.cloudtrail-*"]
+query = """
+(((event.action:"StopLogging" OR event.action:"DeleteTrail" OR event.action:"UpdateTrail" OR event.action:"DeleteDetector" OR event.action:"StopConfigurationRecorder" OR event.action:"DeleteFlowLogs") AND (aws.cloudtrail.user_identity.type:"IAMUser" OR aws.cloudtrail.user_identity.type:"AssumedRole")) AND NOT (((aws.cloudtrail.user_identity.arn:*AWSReservedSSO_*))))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.defense_evasion", "attack.t1562.008"]
+license = "MIT"

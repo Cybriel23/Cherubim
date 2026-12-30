@@ -1,0 +1,22 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Correlation: ec2 user data harvest by one iam user key or role session reaches 10 within 1h."
+name = "EC2 user data harvest by one IAM user key or role session"
+risk_score = 73
+rule_id = "849e3015-ec85-5cf8-b4dd-8eb67cf47581"
+severity = "high"
+type = "esql"
+language = "esql"
+index = ["logs-aws.cloudtrail-*"]
+query = """
+FROM logs-aws.cloudtrail-*
+| WHERE (((event.action == "DescribeInstanceAttribute" OR event.action == "ModifyInstanceAttribute") and (aws.cloudtrail.user_identity.type == "IAMUser" OR aws.cloudtrail.user_identity.type == "AssumedRole")) and not (((aws.cloudtrail.user_identity.arn LIKE "*AWSReservedSSO_*"))))
+| STATS event_count = COUNT(*) BY aws.cloudtrail.user_identity.arn, bucket = BUCKET(@timestamp, 1h)
+| WHERE event_count >= 10
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.credential_access", "attack.t1552.005"]
+license = "MIT"

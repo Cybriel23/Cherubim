@@ -1,0 +1,36 @@
+title: IAM persistence (new user, access key, login profile or policy attachment) by an IAM user key or role session
+id: 4b5fcf5e-90e3-524a-94ee-2f184ff4d038
+status: experimental
+description: IAM persistence (new user, access key, login profile or policy attachment) by an IAM user key or role session. Staff sign-ins through
+  IAM Identity Center (AssumedRole with an SSO issuer) and AWS service callers are not matched.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.persistence
+- attack.t1098.001
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName:
+    - CreateUser
+    - CreateAccessKey
+    - CreateLoginProfile
+    - AttachUserPolicy
+    - AttachRolePolicy
+    - PutUserPolicy
+    - PutRolePolicy
+    - UpdateAssumeRolePolicy
+    userIdentity.type:
+    - IAMUser
+    - AssumedRole
+  sso:
+    userIdentity.arn|contains: AWSReservedSSO_
+  condition: selection and not sso
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

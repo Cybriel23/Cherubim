@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Service principal sign-in by a deployment or automation identity from a command-line or script HTTP client, consistent with a stolen deployment service principal used from outside Azure."
+name = "Deployment service principal used from an unusual client"
+risk_score = 73
+rule_id = "f41b5c7b-6dda-5a3b-8ecf-024625bde3d6"
+severity = "high"
+type = "query"
+language = "lucene"
+index = ["logs-azure.signinlogs-*"]
+query = """
+(_exists_:azure.signinlogs.properties.service_principal_id AND (user_agent.original:*curl/* OR user_agent.original:*python-requests* OR user_agent.original:*Go-http-client* OR user_agent.original:*azure-cli*))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.initial_access", "attack.t1078.004"]
+license = "MIT"

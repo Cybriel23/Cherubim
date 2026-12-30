@@ -1,0 +1,7 @@
+// Virtual machine run command issued by an application identity
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// Virtual machine run command issued by an application identity.
+AzureActivity
+| where TimeGenerated > ago(1d)
+| where ((tostring(parse_json(tostring(Claims)).idtyp) =~ "app") and (operationName contains "Microsoft.Compute/virtualMachines/runCommand/action"))
+| order by TimeGenerated desc

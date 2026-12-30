@@ -1,0 +1,20 @@
+title: Diagnostic settings deleted
+id: eb5c7fdc-4783-55e9-9cc8-e10eeb809a71
+status: experimental
+description: Diagnostic settings deleted.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.defense_evasion
+- attack.t1562.008
+logsource:
+  product: azure
+detection:
+  selection:
+    operationName|contains: Microsoft.Insights/diagnosticSettings/delete
+  condition: selection
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

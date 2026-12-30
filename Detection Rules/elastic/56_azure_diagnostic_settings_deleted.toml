@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Diagnostic settings deleted."
+name = "Diagnostic settings deleted"
+risk_score = 73
+rule_id = "eb5c7fdc-4783-55e9-9cc8-e10eeb809a71"
+severity = "high"
+type = "query"
+language = "lucene"
+index = ["logs-azure.activitylogs-*"]
+query = """
+((event.action:*Microsoft.Insights/diagnosticSettings/delete*))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.defense_evasion", "attack.t1562.008"]
+license = "MIT"

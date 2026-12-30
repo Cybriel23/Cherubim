@@ -1,0 +1,28 @@
+title: Cloud metadata or loopback address in request parameters
+id: 8b91295e-46fd-5704-b555-a05a0e857d7a
+status: experimental
+description: Cloud metadata or loopback address in request parameters in web server access logs.
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.initial_access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri|contains:
+    - 169.254.169.254
+    - metadata.google.internal
+    - 127.0.0.1
+    - localhost
+    - 0.0.0.0
+    - '[::1]'
+    - 0177.0.0.1
+    - '2130706433'
+  condition: selection
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

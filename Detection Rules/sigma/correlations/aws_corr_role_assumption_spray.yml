@@ -1,0 +1,27 @@
+title: Role assumption spray by one IAM user key
+id: 8e51ca6e-4f06-5e61-8f81-cef83992397c
+status: experimental
+description: 'Correlation: role assumption spray by one iam user key reaches 5 within 15m.'
+references:
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+author: Daily Dark Web
+date: '2026-12-27'
+tags:
+- attack.privilege_escalation
+- attack.t1548
+logsource:
+  product: aws
+  service: cloudtrail
+correlation:
+  type: value_count
+  rules:
+  - f5be3dc8-877b-5bce-a7f8-f9f8755284da
+  group-by:
+  - userIdentity.arn
+  timespan: 15m
+  condition:
+    field: requestParameters.roleArn
+    gte: 5
+falsepositives:
+- Authorized administration, automation or CI/CD activity
+level: high

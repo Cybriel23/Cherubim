@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "Snapshot or table export to S3 started by an IAM user key or role session. Staff sign-ins through IAM Identity Center (AssumedRole with an SSO issuer) and AWS service callers are not matched."
+name = "Snapshot or table export to S3 started by an IAM user key or role session"
+risk_score = 73
+rule_id = "d323e969-330b-5cd0-b460-3a3361c64e04"
+severity = "high"
+type = "query"
+language = "lucene"
+index = ["logs-aws.cloudtrail-*"]
+query = """
+(((event.action:"StartExportTask" OR event.action:"ExportTableToPointInTime") AND (aws.cloudtrail.user_identity.type:"IAMUser" OR aws.cloudtrail.user_identity.type:"AssumedRole")) AND NOT (((aws.cloudtrail.user_identity.arn:*AWSReservedSSO_*))))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.exfiltration", "attack.t1537"]
+license = "MIT"

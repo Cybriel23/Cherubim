@@ -1,0 +1,43 @@
+{
+  "description": "Field mapping used by the Daily Dark Web agentic-defense-pack for Elastic. Azure Key Vault and Storage resource logs use the Elastic Azure integration platform logs data stream; Activity log fields map to azure.activitylogs and azure.identity.",
+  "data_streams": {
+    "aws_cloudtrail": "logs-aws.cloudtrail-*",
+    "azure_platformlogs": "logs-azure.platformlogs-*",
+    "azure_activitylogs": "logs-azure.activitylogs-*",
+    "azure_signinlogs": "logs-azure.signinlogs-*",
+    "web_access": "logs-nginx.access-*, logs-apache.access-*, logs-iis.access-*",
+    "endpoint_file": "logs-endpoint.events.file-*",
+    "endpoint_process": "logs-endpoint.events.process-*"
+  },
+  "azure_platformlogs": {
+    "operationName": "azure.platformlogs.operation_name",
+    "resultType": "azure.platformlogs.result_type",
+    "identity.claim.appid": "azure.platformlogs.identity.claim.appid",
+    "identity.claim.idtyp": "azure.platformlogs.identity.claim.idtyp",
+    "callerIpAddress": "azure.platformlogs.caller_ip_address",
+    "properties.clientInfo": "azure.platformlogs.properties.client_info",
+    "resourceId": "azure.platformlogs.resource_id"
+  },
+  "azure_activitylogs": {
+    "operationName": "event.action",
+    "resultType": "azure.activitylogs.result_type",
+    "callerIpAddress": "azure.activitylogs.caller_ip_address",
+    "identity.claims.idtyp": "azure.identity.claims.idtyp"
+  },
+  "aws_cloudtrail": {
+    "eventName": "event.action",
+    "eventSource": "aws.cloudtrail.event_source",
+    "userIdentity.type": "aws.cloudtrail.user_identity.type",
+    "userIdentity.arn": "aws.cloudtrail.user_identity.arn",
+    "sourceIPAddress": "source.ip",
+    "userAgent": "user_agent.original",
+    "errorCode": "aws.cloudtrail.error_code"
+  },
+  "web": {
+    "cs-uri": "url.original",
+    "cs-method": "http.request.method",
+    "cs-user-agent": "user_agent.original",
+    "c-ip": "source.ip",
+    "sc-status": "http.response.status_code"
+  }
+}

@@ -1,0 +1,4 @@
+# CloudTrail, GuardDuty or Config logging stopped or deleted by an IAM user key or role session
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# CloudTrail, GuardDuty or Config logging stopped or deleted by an IAM user key or role session. Staff sign-ins through IAM Identity Center (AssumedRole with an SSO issuer) and AWS service callers are not matched.
+index=aws sourcetype=aws:cloudtrail (((eventName="StopLogging" OR eventName="DeleteTrail" OR eventName="UpdateTrail" OR eventName="DeleteDetector" OR eventName="StopConfigurationRecorder" OR eventName="DeleteFlowLogs") AND (userIdentity.type="IAMUser" OR userIdentity.type="AssumedRole")) AND NOT (((userIdentity.arn="*AWSReservedSSO_*")))) `ddw_aws_cloudtrail`

@@ -1,0 +1,19 @@
+[metadata]
+creation_date = "2026/12/27"
+maturity = "draft"
+
+[rule]
+author = ["Daily Dark Web"]
+description = "EC2 Instance Connect SSH key pushed by an IAM user key or role session. Staff sign-ins through IAM Identity Center (AssumedRole with an SSO issuer) and AWS service callers are not matched."
+name = "EC2 Instance Connect SSH key pushed by an IAM user key or role session"
+risk_score = 73
+rule_id = "d9a149f5-bd5e-53cb-861c-274832b6d8e2"
+severity = "high"
+type = "query"
+language = "lucene"
+index = ["logs-aws.cloudtrail-*"]
+query = """
+(((aws.cloudtrail.event_source:"ec2-instance-connect.amazonaws.com") AND (event.action:"SendSSHPublicKey") AND (aws.cloudtrail.user_identity.type:"IAMUser" OR aws.cloudtrail.user_identity.type:"AssumedRole")) AND NOT (((aws.cloudtrail.user_identity.arn:*AWSReservedSSO_*))))
+"""
+tags = ["Daily Dark Web", "agentic-defense-pack", "attack.lateral_movement", "attack.t1021.004"]
+license = "MIT"

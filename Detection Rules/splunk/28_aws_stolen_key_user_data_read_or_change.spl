@@ -1,0 +1,4 @@
+# EC2 user data read or changed by an IAM user key or role session
+# Daily Dark Web agentic-defense-pack. Defensive use only.
+# EC2 user data read or changed by an IAM user key or role session. Staff sign-ins through IAM Identity Center (AssumedRole with an SSO issuer) and AWS service callers are not matched.
+index=aws sourcetype=aws:cloudtrail (((eventName="DescribeInstanceAttribute" OR eventName="ModifyInstanceAttribute") AND (userIdentity.type="IAMUser" OR userIdentity.type="AssumedRole")) AND NOT (((userIdentity.arn="*AWSReservedSSO_*")))) `ddw_aws_cloudtrail`

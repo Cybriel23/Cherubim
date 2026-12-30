@@ -1,0 +1,7 @@
+// Deployment service principal used from an unusual client
+// Daily Dark Web agentic-defense-pack. Defensive use only.
+// Service principal sign-in by a deployment or automation identity from a command-line or script HTTP client, consistent with a stolen deployment service principal used from outside Azure.
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(1d)
+| where ((isnotempty(tostring(ServicePrincipalId))) and (UserAgent contains "curl/" or UserAgent contains "python-requests" or UserAgent contains "Go-http-client" or UserAgent contains "azure-cli"))
+| order by TimeGenerated desc
