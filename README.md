@@ -52,6 +52,11 @@ AOFs in scope:
 - VulnHunter
 - VulnHunter
 
+Sources:
+- https://cytell.io
+- https://offensive.agency
+- https://huggingface.co/DailyDarkWeb/agentic-defense-pack
+
 
 Cherubim (singular: cherub) are supernatural beings in the Abrahamic traditions who typically act as guardians of sacred boundaries and bearers or attendants of God's throne.
 
